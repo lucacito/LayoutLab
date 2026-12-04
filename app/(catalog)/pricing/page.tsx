@@ -34,7 +34,7 @@ function buildFaq(foundingOpen: boolean) {
   {
     question: 'What does the AI Editor Pro add-on include?',
     answer:
-      'Twenty-four advanced tools: set the front page and primary menu, publish pages, add custom CSS, propose PHP, edit the live Divi header and footer, find and replace text across your site, audit for problems and broken links, create and edit your global colors, variables and presets, set custom field values, create and change WooCommerce products, change prices in bulk, build a whole Divi 5 site in one undoable step, restyle pages to another design language and style kit, and rebuild pages made in Lab in another look. Each edit the plugin saves can be undone from the page history. The free plugin has 22 tools for reading, editing and creating pages, and for reading your WooCommerce products.',
+      'Twenty-four advanced tools: set the front page and primary menu, publish pages, add custom CSS, propose PHP, edit the live Divi header and footer, find and replace text across your site, audit for problems and broken links, create and edit your global colors, variables and presets, set custom field values, create and change WooCommerce products, change prices in bulk, build a whole Divi 5 site in one undoable step, restyle pages to another design language and style kit, and rebuild pages made in Lab in another look. Each edit the plugin saves can be undone from the page history. The free plugin has 23 tools for reading, editing and creating pages, and for reading your WooCommerce products.',
   },
   {
     question: 'Does an AI Editor Pro licence include your other plugins?',
@@ -206,7 +206,7 @@ export default async function PricingPage() {
                   {tier.sites === null ? 'Unlimited sites' : `${tier.sites} site${tier.sites !== 1 ? 's' : ''}`}
                 </p>
                 <p className="mt-4 text-body text-muted">
-                  All 24 Pro tools, 22 free tools, theme builder editing, whole-site builds, undo every change.
+                  All 24 Pro tools, 23 free tools, theme builder editing, whole-site builds, undo every change.
                 </p>
                 <div className="mt-6 flex-1">
                   <ul className="space-y-2">
