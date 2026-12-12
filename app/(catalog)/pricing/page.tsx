@@ -16,6 +16,7 @@ import { FREE_PLUGIN_LINKS, freePluginAnchorProps } from '@/lib/site/free-downlo
 import { PRICING, OFFER, formatUsd, lowestTier, isPriceEnvSet, isCouponEnvSet, siteLabel } from '@/lib/pricing/config';
 import { getAvailability } from '@/lib/pricing/availability';
 import { WaitlistForm } from '@/components/plugins/WaitlistForm';
+import { FoundingPrice } from '@/components/pricing/FoundingPrice';
 
 export const metadata: Metadata = {
   title: 'Pricing: AI Editor for Divi 5 Pro and Converters',
@@ -198,10 +199,7 @@ export default async function PricingPage() {
                 className="relative flex flex-col p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift"
               >
                 <h3 className="text-section text-navy">{tier.label}</h3>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-h2 text-navy">{formatUsd(tier.priceCents)}</span>
-                  <span className="text-small text-muted">/year</span>
-                </div>
+                <FoundingPrice cents={tier.priceCents} unit="/year" open={foundingOpen} />
                 <p className="mt-1 text-small text-muted">
                   {tier.sites === null ? 'Unlimited sites' : `${tier.sites} site${tier.sites !== 1 ? 's' : ''}`}
                 </p>
@@ -240,10 +238,7 @@ export default async function PricingPage() {
                   Limited edition
                 </span>
                 <h3 className="text-section text-navy">Lifetime</h3>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-h2 text-navy">{formatUsd(PRICING.lifetime.priceCents)}</span>
-                  <span className="text-small text-muted">one-time</span>
-                </div>
+                <FoundingPrice cents={PRICING.lifetime.priceCents} unit="one-time" open={foundingOpen} />
                 <p className="mt-1 text-small text-muted">{lifetimeTier ? `${lifetimeTier.label} tier, ${siteLabel(lifetimeTier).toLowerCase()}` : ''}</p>
                 <p className="mt-4 text-body text-muted">
                   One payment, no renewal. Limited to the first {OFFER.lifetimeCap} sales.
