@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { PRICING, formatUsd, lowestTier } from '@/lib/pricing/config';
+import { PRICING, formatUsd, formatUsdExact, foundingPriceCents, lowestTier } from '@/lib/pricing/config';
 
 // Set up environment variables needed for pricing page to show tier cards
 beforeAll(() => {
@@ -71,6 +71,30 @@ describe('/pricing (AI Editor Pro and converters)', () => {
     availability.mockResolvedValue(open);
     const noCoupon = render(await PricingPage());
     expect(noCoupon.container.textContent).not.toMatch(/founding/i);
+  });
+
+  it('strikes the regular price and shows the founding price on every plan and on Lifetime, only while the offer is open', async () => {
+    process.env.STRIPE_COUPON_AI_EDITOR_FOUNDING = 'co_f';
+    availability.mockResolvedValue(open);
+    const withOffer = render(await PricingPage());
+    const struck = Array.from(withOffer.container.querySelectorAll('s')).map((s) => s.textContent ?? '');
+    // three plans + Lifetime
+    expect(struck.length).toBe(PRICING.tiers.length + 1);
+    for (const cents of [...PRICING.tiers.map((t) => t.priceCents), PRICING.lifetime.priceCents]) {
+      expect(struck.some((t) => t.includes(formatUsd(cents)))).toBe(true);
+      expect(withOffer.container.textContent).toContain(formatUsdExact(foundingPriceCents(cents)));
+    }
+    withOffer.unmount();
+
+    availability.mockResolvedValue({ ...open, founding: { count: PRICING.founding.cap, remaining: 0, available: false } });
+    const soldOut = render(await PricingPage());
+    expect(soldOut.container.querySelector('s, del')).toBeNull();
+    soldOut.unmount();
+
+    delete process.env.STRIPE_COUPON_AI_EDITOR_FOUNDING;
+    availability.mockResolvedValue(open);
+    const noCoupon = render(await PricingPage());
+    expect(noCoupon.container.querySelector('s, del')).toBeNull();
   });
 
   it('says on the Lifetime card that the founding offer applies to it, only while checkout can apply it', async () => {

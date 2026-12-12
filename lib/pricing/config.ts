@@ -82,6 +82,21 @@ export function formatUsd(cents: number): string {
 }
 
 /**
+ * The price a founding buyer pays: the config's percent off, in whole cents (what Stripe's percent coupon charges).
+ * The pricing page strikes the regular price and shows this one only while checkout can really apply the coupon.
+ */
+export function foundingPriceCents(cents: number): number {
+  const pct = Math.min(100, Math.max(0, PRICING.founding.percentOff));
+  return Math.max(0, Math.round((cents * (100 - pct)) / 100));
+}
+
+/** Like formatUsd, but keeps the cents when there are some: 3430 -> "$34.30", 4900 -> "$49". */
+export function formatUsdExact(cents: number): string {
+  if (cents % 100 === 0) return `$${cents / 100}`;
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+/**
  * Calculate prorated upgrade cost.
  * @param oldCents Current tier price in cents
  * @param newCents New tier price in cents
