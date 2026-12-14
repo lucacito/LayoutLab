@@ -1,11 +1,13 @@
 'use server';
 import { revalidatePath } from 'next/cache';
+import { revalidateCatalogData } from '@/lib/catalog/cache-public-read';
 import { requireAdmin } from '@/lib/auth/admin';
 import { setLayoutStatus, setLayoutsStatus } from '@/lib/admin/mutations';
 import { submitToIndexNow } from '@/lib/seo/indexnow';
 import { env } from '@/lib/env';
 
 function revalidateCatalog(slug?: string | null) {
+  revalidateCatalogData();
   revalidatePath('/browse');
   revalidatePath('/');
   if (slug) revalidatePath(`/layouts/${slug}`);

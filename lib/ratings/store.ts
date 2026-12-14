@@ -3,6 +3,7 @@ import { and, eq, sql } from 'drizzle-orm';
 import { db } from '@/db/client';
 import { ratings, layouts } from '@/db/schema';
 import { clampStars, ratingAverage } from './compute';
+import { revalidateCatalogData } from '@/lib/catalog/cache-public-read';
 
 export interface RatingResult {
   count: number;
@@ -34,6 +35,8 @@ export async function submitRating(input: {
     .where(eq(ratings.layoutId, input.layoutId));
 
   await db.update(layouts).set({ ratingCount: agg.count, ratingSum: agg.sum }).where(eq(layouts.id, input.layoutId));
+
+  revalidateCatalogData();
 
   return { count: agg.count, sum: agg.sum, average: ratingAverage(agg.sum, agg.count), yourStars: stars };
 }

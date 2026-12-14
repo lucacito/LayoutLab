@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const state = vi.hoisted(() => ({ now: 0, registrations: [] as { keys: string[]; revalidate: number }[] }));
+const state = vi.hoisted(() => ({ now: 0, registrations: [] as { keys: string[]; revalidate: number; tags?: string[] }[] }));
 vi.mock('next/cache', () => ({
-  unstable_cache: (fn: (...args: unknown[]) => Promise<unknown>, keys: string[], options: { revalidate: number }) => {
-    state.registrations.push({ keys, revalidate: options.revalidate });
+  unstable_cache: (fn: (...args: unknown[]) => Promise<unknown>, keys: string[], options: { revalidate: number; tags?: string[] }) => {
+    state.registrations.push({ keys, revalidate: options.revalidate, tags: options.tags });
     const entries = new Map<string, { value: unknown; expires: number }>();
     return async (...args: unknown[]) => {
       const key = JSON.stringify(args);
@@ -16,12 +16,12 @@ vi.mock('next/cache', () => ({
   },
 }));
 
-import { cachePublicRead } from '@/lib/catalog/cache-public-read';
+import { cachePublicRead, CATALOG_CACHE_SECONDS, CATALOG_CACHE_TAG } from '@/lib/catalog/cache-public-read';
 
 describe('public catalog cache', () => {
   beforeEach(() => { state.now = 0; state.registrations.length = 0; });
 
-  it('reuses reads across requests, separates arguments, and refreshes after five minutes', async () => {
+  it('reuses reads across requests, separates arguments, and refreshes only after the long lifetime', async () => {
     const read = vi.fn(async (slug: string) => ({ slug }));
     const cached = cachePublicRead('test-layout', read);
     await cached('hero');
@@ -29,10 +29,17 @@ describe('public catalog cache', () => {
     expect(read).toHaveBeenCalledTimes(1);
     await cached('footer');
     expect(read).toHaveBeenCalledTimes(2);
-    state.now = 301;
+    state.now = 301; // five minutes: crawlers must NOT cause a database read any more
+    await cached('hero');
+    expect(read).toHaveBeenCalledTimes(2);
+    state.now = CATALOG_CACHE_SECONDS + 1;
     await cached('hero');
     expect(read).toHaveBeenCalledTimes(3);
-    expect(state.registrations).toEqual([{ keys: ['public-catalog-v2', 'test-layout'], revalidate: 300 }]);
+    expect(state.registrations).toEqual([
+      { keys: ['public-catalog-v2', 'test-layout'], revalidate: CATALOG_CACHE_SECONDS, tags: [CATALOG_CACHE_TAG] },
+    ]);
+    // Guard against a quiet return to a short lifetime: it kept the database compute awake all day.
+    expect(CATALOG_CACHE_SECONDS).toBeGreaterThanOrEqual(24 * 60 * 60);
   });
 
   it('preserves database Dates, nulls, and ISO strings through JSON cache storage', async () => {
