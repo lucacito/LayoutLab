@@ -390,7 +390,7 @@ export default function AiEditorPage() {
           <h2 className="text-h2 text-navy">Three steps to your first AI edit</h2>
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
             {[
-              { title: 'Connect', body: "Copy the connection details from the AI Editor menu in wp-admin (Settings tab) into your assistant's MCP config. Two minutes, once." },
+              { title: 'Connect', body: "Open the Connect tab in the AI Editor menu in wp-admin, choose your assistant and follow three short steps. Two minutes, once." },
               { title: 'Instruct', body: '"Change the hero heading on Home to …", describing the change the way you would to a colleague.' },
               { title: 'Validated & saved', body: 'The validator checks every block, attribute, and nesting rule. Invalid? Exact violations come back and the AI self-corrects.' },
             ].map((s, i) => (
