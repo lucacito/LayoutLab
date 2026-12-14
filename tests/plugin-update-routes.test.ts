@@ -11,6 +11,7 @@ vi.mock('@/lib/license-server/store', () => ({
     markDeactivated: vi.fn(),
   },
 }));
+vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn, revalidateTag: vi.fn() }));
 const fetchAsset = vi.fn();
 vi.mock('@/lib/blob', () => ({ fetchAsset: (...a: unknown[]) => fetchAsset(...a) }));
 

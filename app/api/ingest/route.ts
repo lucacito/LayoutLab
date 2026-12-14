@@ -6,6 +6,7 @@ import { db } from '@/db/client';
 import { layouts, tags, layoutTags } from '@/db/schema';
 import { parseIngestPayload, parseBearer } from '@/lib/ingest/schema';
 import { resolveIngestStatus } from '@/lib/ingest/status';
+import { revalidateCatalogData } from '@/lib/catalog/cache-public-read';
 
 export async function POST(req: Request): Promise<Response> {
   const expected = env.INGEST_API_TOKEN;
@@ -78,6 +79,8 @@ export async function POST(req: Request): Promise<Response> {
       await db.insert(layoutTags).values({ layoutId: id, tagId }).onConflictDoNothing();
     }
   }
+
+  if (status === 'published') revalidateCatalogData();
 
   return NextResponse.json({ id, status, deduped: false }, { status: 201 });
 }

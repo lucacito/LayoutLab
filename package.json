@@ -22,6 +22,7 @@
     "render:demo": "tsx scripts/render-demo.ts",
     "rerender": "tsx scripts/rerender.ts",
     "sync-to-prod": "tsx pipeline/sync-to-prod.ts",
+    "revalidate": "tsx scripts/revalidate.ts",
     "stripe:membership": "tsx scripts/stripe-membership.ts",
     "test-pack": "tsx scripts/create-test-pack.ts"
   },

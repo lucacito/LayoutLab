@@ -1,18 +1,19 @@
 // tests/admin-actions.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { requireAdmin, setLayoutStatus, setLayoutsStatus, revalidatePath, submitToIndexNow } = vi.hoisted(() => ({
+const { requireAdmin, setLayoutStatus, setLayoutsStatus, revalidatePath, revalidateTag, submitToIndexNow } = vi.hoisted(() => ({
   requireAdmin: vi.fn(async () => ({ user: { role: 'admin' } })),
   setLayoutStatus: vi.fn(async () => ({ slug: 's' })),
   setLayoutsStatus: vi.fn(async () => [{ slug: 'a' }, { slug: 'b' }]),
   revalidatePath: vi.fn(),
+  revalidateTag: vi.fn(),
   submitToIndexNow: vi.fn(async () => true),
 }));
 
 vi.mock('@/lib/auth/admin', () => ({ requireAdmin }));
 vi.mock('@/lib/admin/mutations', () => ({ setLayoutStatus, setLayoutsStatus }));
 vi.mock('@/lib/seo/indexnow', () => ({ submitToIndexNow }));
-vi.mock('next/cache', () => ({ revalidatePath }));
+vi.mock('next/cache', () => ({ revalidatePath, revalidateTag, unstable_cache: (fn: unknown) => fn }));
 
 import { approveLayout, rejectLayout, unpublishLayout, bulkApprove } from '@/lib/admin/actions';
 
@@ -21,6 +22,7 @@ beforeEach(() => {
   setLayoutStatus.mockClear();
   setLayoutsStatus.mockClear();
   revalidatePath.mockClear();
+  revalidateTag.mockClear();
   submitToIndexNow.mockClear();
 });
 
@@ -33,6 +35,8 @@ describe('admin actions', () => {
     expect(status).toBe('published');
     expect(opts.publishedAt).toBeInstanceOf(Date);
     expect(revalidatePath).toHaveBeenCalledWith('/browse');
+    // The long-lived public catalog cache is dropped, or the new layout would not show for days.
+    expect(revalidateTag).toHaveBeenCalledWith('public-catalog');
     // Instant-indexing ping fires for the published layout URL.
     const [siteUrl, urls] = submitToIndexNow.mock.calls[0] as any[];
     expect(siteUrl).toBe('https://divi5lab.com');

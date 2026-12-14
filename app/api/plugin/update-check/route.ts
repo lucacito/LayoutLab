@@ -4,6 +4,9 @@ import { env } from '@/lib/env';
 import { rateLimit } from '@/lib/rate-limit';
 import { handleUpdateCheck } from '@/lib/license-server/handlers';
 import { dbLicenseStore } from '@/lib/license-server/store';
+import { withCachedLatestRelease } from '@/lib/license-server/release-cache';
+
+const store = withCachedLatestRelease(dbLicenseStore);
 
 const querySchema = z.object({
   product: z.string().min(1).max(100),
@@ -23,6 +26,6 @@ export async function GET(req: Request): Promise<Response> {
     key: url.searchParams.get('key') ?? undefined,
   });
   if (!parsed.success) return NextResponse.json({ error: 'invalid_request' }, { status: 400 });
-  const result = await handleUpdateCheck(parsed.data, dbLicenseStore, env.NEXT_PUBLIC_SITE_URL);
+  const result = await handleUpdateCheck(parsed.data, store, env.NEXT_PUBLIC_SITE_URL);
   return NextResponse.json(result.body, { status: result.status });
 }
