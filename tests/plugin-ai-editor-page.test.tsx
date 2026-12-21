@@ -15,7 +15,7 @@ describe('/plugins/divi-5-ai-editor', () => {
 
     const proAddOnMatches = screen.getAllByText(/pro add-on/i);
     expect(proAddOnMatches.length).toBeGreaterThan(0);
-    expect(Array.from(proAddOnMatches).some(el => el.textContent?.match(/24.*tools/i))).toBe(true);
+    expect(Array.from(proAddOnMatches).some(el => el.textContent?.match(/26.*tools/i))).toBe(true);
   });
   it('describes Lab and lab_restyle without claiming a named assistant works with Lab', () => {
     const { container } = render(<AiEditorPage />);

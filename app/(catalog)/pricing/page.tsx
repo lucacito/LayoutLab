@@ -204,7 +204,7 @@ export default async function PricingPage() {
                   {tier.sites === null ? 'Unlimited sites' : `${tier.sites} site${tier.sites !== 1 ? 's' : ''}`}
                 </p>
                 <p className="mt-4 text-body text-muted">
-                  All 24 Pro tools, 23 free tools, theme builder editing, whole-site builds, undo every change.
+                  All 26 Pro tools, 23 free tools, theme builder editing, whole-site builds, undo every change.
                 </p>
                 <div className="mt-6 flex-1">
                   <ul className="space-y-2">
@@ -258,7 +258,7 @@ export default async function PricingPage() {
                   <ul className="space-y-2">
                     <li className="flex items-start gap-2 text-body text-navy">
                       <Icon name="check_circle" size={18} className="mt-0.5 shrink-0 text-action" />
-                      All 24 Pro tools
+                      All 26 Pro tools
                     </li>
                     <li className="flex items-start gap-2 text-body text-navy">
                       <Icon name="check_circle" size={18} className="mt-0.5 shrink-0 text-action" />
@@ -297,7 +297,7 @@ export default async function PricingPage() {
             <h3 className="text-section text-navy">Try the Pro add-on free for {OFFER.trialDays} days</h3>
             <p className="mt-2 text-body text-muted">
               {PRICING.trial.requireCard ? '' : 'No credit card required. '}
-              The trial is the {trialTierLabel} tier and unlocks all 24 Pro tools.
+              The trial is the {trialTierLabel} tier and unlocks all 26 Pro tools.
             </p>
             {isPriceEnvSet(trialTier.priceEnv) && (
               <div className="mt-6 flex justify-center">

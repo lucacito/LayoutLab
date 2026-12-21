@@ -1,5 +1,5 @@
 // Every feature of the AI Editor for Divi 5, grouped, in one place: the homepage showcase, the plugin page and the
-// /divi-5-mcp page read this list. Each line is a fact about the shipped plugin (free 4.19.0, Pro 0.15.0); if a feature
+// /divi-5-mcp page read this list. Each line is a fact about the shipped plugin (free 4.21.0, Pro 0.18.0); if a feature
 // changes, change it here and in the plugin's readme together. Wording rules: say what it does, name its limit, never
 // claim a result nobody measured (no "in minutes"), keep ChatGPT as "not yet confirmed with a real account".
 import { AI_EDITOR } from './ai-editor-facts';
