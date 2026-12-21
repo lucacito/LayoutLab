@@ -24,7 +24,7 @@ import { PRICING, OFFER, formatUsd, lowestTier, siteLabel } from '@/lib/pricing/
 
 const PRODUCT_NAME = 'AI Editor for Divi 5';
 const PRODUCT_DESCRIPTION =
-  'Connect Claude, Cursor, or ChatGPT to your Divi 5 site and edit pages in plain English. Every change passes a deterministic validator before it is saved, so a broken page is never saved by an AI edit. Free plugin with 23 tools, Pro add-on with 24 advanced tools from ' + formatUsd(lowestTier().priceCents) + '/year.';
+  'Connect Claude, Cursor, or ChatGPT to your Divi 5 site and edit pages in plain English. Every change passes a deterministic validator before it is saved, so a broken page is never saved by an AI edit. Free plugin with 23 tools, Pro add-on with 26 advanced tools from ' + formatUsd(lowestTier().priceCents) + '/year.';
 
 export const metadata: Metadata = {
   title: 'AI Editor for Divi 5: the MCP server for Claude & ChatGPT',
@@ -171,6 +171,11 @@ const PRO_CAPABILITIES = [
     body: 'Add multiple pages as one batch, set the menu and front page, and launch everything in one undoable step. Pages can come from Lab briefs, so the whole site shares one look and the pages show up in Lab.',
   },
   {
+    icon: 'edit_note',
+    title: 'Blog posts from a saved layout',
+    body: 'New in Pro 0.18. Turn an article into a draft blog post from a Divi Library layout you saved: the layer named BODY gets the text and the rest of the layout stays as it was. Previewed first, never published, undoable. It creates posts only; it does not update existing ones.',
+  },
+  {
     icon: 'format_paint',
     title: 'Manage global colors',
     body: 'Create, recolor, rename and deactivate your Divi global colors so the palette is set before pages are built. Nothing is ever deleted, and one undo restores it.',
@@ -299,7 +304,7 @@ export default function AiEditorPage() {
       <JsonLd
         data={productJsonLd({
           name: `${PRODUCT_NAME} Pro`,
-          description: `The Pro add-on: 24 tools across the whole site for ${PRODUCT_NAME}. Annual licence by number of sites.`,
+          description: `The Pro add-on: 26 tools across the whole site for ${PRODUCT_NAME}. Annual licence by number of sites.`,
           url,
           offer: { priceCents: lowestTier().priceCents, currency: PRICING.currency },
         })}
@@ -440,7 +445,7 @@ export default function AiEditorPage() {
               </div>
             </Card>
             <Card className="border-dashed p-8">
-              <p className="text-small font-semibold uppercase tracking-wide text-muted">Pro add-on: 24 tools that work across your whole site</p>
+              <p className="text-small font-semibold uppercase tracking-wide text-muted">Pro add-on: 26 tools that work across your whole site</p>
               <h3 className="mt-2 text-section text-navy">AI Editor for Divi 5 Pro</h3>
               <p className="mt-2 text-body text-muted">
                 Set your front page and menu, publish pages, add CSS, manage your live header and footer, find and replace across your site, audit for problems, and build whole sites as one undoable batch.
@@ -462,7 +467,7 @@ export default function AiEditorPage() {
       {/* Pro capabilities */}
       <SectionShell tone="mist" pad="lg">
         <Container>
-          <h2 className="text-h2 text-navy">Pro add-on: 24 advanced tools</h2>
+          <h2 className="text-h2 text-navy">Pro add-on: 26 advanced tools</h2>
           <p className="mt-3 max-w-2xl text-lead text-muted">
             Unlock editing and automation across your whole site. Try free for {OFFER.trialDays} days.
           </p>
@@ -507,7 +512,7 @@ export default function AiEditorPage() {
 
       <CtaBand
         title="Your assistant already knows Divi. Now it can edit it safely."
-        body={`Free plugin with 23 tools, Pro add-on with 24 more. ${PRICING.trial.requireCard ? '' : `No credit card for the free version or the ${OFFER.trialDays}-day trial.`}`}
+        body={`Free plugin with 23 tools, Pro add-on with 26 more. ${PRICING.trial.requireCard ? '' : `No credit card for the free version or the ${OFFER.trialDays}-day trial.`}`}
         cta={{ label: 'Get the free plugin', href: '#free' }}
         secondary={{ label: `Try Pro free for ${OFFER.trialDays} days`, href: '/pricing' }}
       />
